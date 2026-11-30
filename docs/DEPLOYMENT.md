@@ -4,7 +4,7 @@
 
 # Cloudflare 部署手册
 
-Aster v0.2.0-beta.1 公开预览版优先支持不带支付的展示站与普通 Web 应用，提供本地开发与隔离生产构建测试。未选择 billing 时无需支付配置或支付供应商验收；本文的计费步骤仅适用于明确选择的实验模块。部署前检查操作者的 Cloudflare 账户、D1 与发信权限，并完成下文的远端验收。不要把密钥发送到聊天或写入仓库。
+Aster v0.2.0-beta.2 公开预览版优先支持不带支付的展示站与普通 Web 应用，提供本地开发与隔离生产构建测试。未选择 billing 时无需支付配置或支付供应商验收；本文的计费步骤仅适用于明确选择的实验模块。部署前检查操作者的 Cloudflare 账户、D1 与发信权限，并完成下文的远端验收。不要把密钥发送到聊天或写入仓库。
 
 ## 0. 默认从免费云资源开始
 
@@ -80,7 +80,7 @@ pnpm exec wrangler secret put GOOGLE_CLIENT_SECRET --env staging
 
 选择 CF 发信后，确认 [Cloudflare Email Service](https://developers.cloudflare.com/email-service/) 账户资格、发信域名和对应 EMAIL binding；免费 Email Routing 转发不能视为任意外发邮件能力。配置 `MAIL_MODE=cloudflare` 与已验证的 `MAIL_FROM`，完成中英文验证/重置邮件真实收信、链接和失败检查。模板同时提供纯文本和 HTML。供应商接受发送不等于收件成功。
 
-支付渠道配置详见 [PAYMENTS.md](PAYMENTS.md)，Creem 使用 CREEM_API_KEY / CREEM_WEBHOOK_SECRET / CREEM_PRODUCT_ID，固定 sandbox API。BILLING_PROVIDER 每环境明确选择 stripe 或 creem；有存量义务时保留旧密钥并设置 BILLING_LEGACY_PROVIDERS。两种渠道均 TEST ONLY。Stripe 依次保存 `STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`、`STRIPE_PRICE_ID`（都使用同样的 `--env staging`）。启用测试 Portal，Webhook 指向 `/api/billing/webhook/stripe`（原 `/api/billing/webhook` 继续可用），Creem 指向 `/api/billing/webhook/creem`，再打开 `BILLING_ENABLED=true`。禁用新结账不会停止已配置的门户与事件同步。live key 不受支持。
+支付渠道配置详见 [PAYMENTS.md](PAYMENTS.md)，Creem 使用 CREEM_API_KEY / CREEM_WEBHOOK_SECRET / CREEM_PRODUCT_ID，固定 sandbox API。新增结账在每环境设置 BILLING_PROVIDER=creem；有存量义务时保留旧密钥并设置 BILLING_LEGACY_PROVIDERS。两种渠道均 TEST ONLY。已有 Stripe 测试账务才需要保存 `STRIPE_SECRET_KEY`、`STRIPE_WEBHOOK_SECRET`、`STRIPE_PRICE_ID`（都使用同样的 `--env staging`）。启用测试 Portal，Webhook 指向 `/api/billing/webhook/stripe`（原 `/api/billing/webhook` 继续可用），Creem 指向 `/api/billing/webhook/creem`，再打开 `BILLING_ENABLED=true`。禁用新结账不会停止已配置的门户与事件同步。live key 不受支持。
 
 ## 3. 检查与部署
 

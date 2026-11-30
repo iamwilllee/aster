@@ -1,5 +1,5 @@
 export function paymentProvider(vars) {
-  const value = vars.BILLING_PROVIDER ?? 'stripe'
+  const value = vars.BILLING_PROVIDER ?? 'creem'
   return ['stripe', 'creem'].includes(value) ? value : null
 }
 export function paymentSecrets(provider) {

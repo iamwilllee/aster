@@ -18,14 +18,14 @@ Aster 用于普通 Web 与 AI 产品。先确定用户流程，再选择能力�
 | google        | Google 登录，依赖 auth；不依赖邮件模块                                                                |
 | mail          | 已有 CF/Brevo/Resend 适配；本地测试收件箱另需 database                                                |
 | projects      | 私有项目示例，依赖 auth、database                                                                     |
-| billing       | Stripe / Creem TEST ONLY，依赖 auth、database；与新结账运行开关分开                                   |
+| billing       | Creem 沙箱订阅，依赖 auth、database；与新结账运行开关分开                                             |
 | files         | 私有 PNG/JPEG/WebP 图片、头像/项目封面，依赖 auth、database；按需绑定私有 R2，见 [图片指南](FILES.md) |
 | content       | 文章/帮助/公告、草稿与发布，依赖 auth/database；封面另需 files，见 [内容管理](CONTENT.md)             |
 | ai / usage    | 尚未实现，保持 false；需求可记 required，完成实现/边界/真实验收后再扩展策略并启用                     |
 
 这是一组产品能力开关，代码和依赖保留在仓库以便后续增量接入，不承诺删除所有关闭模块的构建产物。关闭模块会关闭页面入口和直接接口，避免仅隐藏按钮仍能调用。公开站不会查询认证或 D1；已有数据库、迁移和数据不因关闭能力而删除。
 
-支付选型先按 [主体与供应商指南](PAYMENTS.md) 核对个人/个体/公司、地区及结算资格。覆盖不同主体是底座目标，当前 billing 支持 Stripe / Creem TEST；通过 BILLING_PROVIDER 显式选择，其他供应商须实际开发适配，不能把某个开发者的身份或某家渠道固定为所有项目的选择。
+支付选型先按 [主体与供应商指南](PAYMENTS.md) 核对个人/个体/公司、地区及结算资格。覆盖不同主体是底座目标，当前 billing 新结账使用 BILLING_PROVIDER=creem，Stripe 保留存量测试账务处理，其他供应商须实际开发适配，不能把某个开发者的身份或某家渠道固定为所有项目的选择。
 
 ## 三种起步组合
 

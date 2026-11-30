@@ -4,15 +4,15 @@ PROJECT.md holds human requirements/handoff. starter.project.json holds validate
 
 ## Choose modules
 
-| Key     | Current foundation                   | Questions                                                          |
-| ------- | ------------------------------------ | ------------------------------------------------------------------ |
-| auth    | Email authentication                 | Private/multi-user data; preserve existing protection              |
-| mail    | Local/CF/Brevo/Resend adapters       | Preference/environment; domain, eligibility and real delivery      |
-| google  | OAuth wiring                         | Requires auth; credentials and actual callback acceptance          |
-| billing | Stripe/Creem TEST only               | Requires auth; actual model/provider eligibility; no live payments |
-| ai      | Not implemented                      | Provider, budget, failure and quota behavior                       |
-| files   | Opt-in private images/avatars/covers | Public/private, types, limits, permissions and recovery            |
-| usage   | Ledger not implemented               | Reserve/settle/release, retries and concurrency                    |
+| Key     | Current foundation                   | Questions                                                     |
+| ------- | ------------------------------------ | ------------------------------------------------------------- |
+| auth    | Email authentication                 | Private/multi-user data; preserve existing protection         |
+| mail    | Local/CF/Brevo/Resend adapters       | Preference/environment; domain, eligibility and real delivery |
+| google  | OAuth wiring                         | Requires auth; credentials and actual callback acceptance     |
+| billing | Creem sandbox subscriptions          | Requires auth and database; grants in-app entitlements        |
+| ai      | Not implemented                      | Provider, budget, failure and quota behavior                  |
+| files   | Opt-in private images/avatars/covers | Public/private, types, limits, permissions and recovery       |
+| usage   | Ledger not implemented               | Reserve/settle/release, retries and concurrency               |
 
 Selections are required/deferred/undecided with user/context/default basis and reasons. required means needed, not implemented; deferred does not uninstall dependencies or erase existing modules. New user instructions override old inferences. Infer names, copy and visual defaults from context, but never infer public data scope, real quotas, pricing or external-operation permission. Ask only for decisions blocking dependent work.
 
@@ -85,6 +85,23 @@ Add cross-account, empty/error, mobile and language cases. Provider cases use sc
 For authorized external configuration and acceptance, execute available steps. Record only actual blockers with completed work, missing permission/human prerequisite and resume point. No inbox access or pending platform activation means provider acceptance remains blocked/pending. Later authorization overrides default local-only brief language; explicit plan-only/no-deploy restrictions remain binding. See [Agent execution and human handoff](../../../docs/en/MAIL.md#agent-execution-and-human-handoff).
 
 A pending decision example: `{"id":"billing-mode","question":"One-time or subscription?","status":"open","value":"","basis":"context","reason":"Charges requested but model unknown","blocking":true}`. Resolved values retain truthful provenance; defaults are not explicit user choices.
+
+## Payment setup and acceptance
+
+Read [Payments](../../../docs/en/PAYMENTS.md). Record the business model, actual operator region/entity, product category, customer regions, existing approvals and available settlement methods with provenance. Preserve working choices, verify decision-critical eligibility against current official information and the actual account, and keep unknowns pending. Scope activation, real charges and deployment to explicit authorization. Store credentials and buyer details outside the plan and shared evidence.
+
+### In-app account entitlements
+
+- Select `billing-test` or enable billing incrementally. Record `payment-provider=creem` and align `BILLING_PROVIDER`. Keep checkout off until the chosen sandbox product is configured. Apply the relevant additive migrations before enabling the code that needs them, and configure each provider's test product, secrets and signed callback for the authorized target. Keep existing provider products, secrets, portals and reconciliation via `BILLING_LEGACY_PROVIDERS` when changing or closing checkout.
+- Start with a Free test account and complete actual hosted sandbox checkout. Verify that the signed webhook and provider readback reconcile the matching account and product, that the return page alone grants no access, and that refreshed account status and quotas reflect the result. For subscriptions, check cancellation/revocation and portal access and record whether renewal was exercised. An offered payment method or displayed QR code only establishes availability at checkout.
+- Record current-product `kind=business`, `scope=provider`, `verification=real` evidence under `billing-creem-test-live`. This is the Creem sandbox gate. Keep fixture results separate and preserve signed callbacks and unresolved billing checks during account deletion. Aster uses Creem test credentials and the fixed sandbox endpoint for new checkout. Retain Stripe test configuration only for existing billing obligations.
+
+### Hosted checkout and digital delivery
+
+[Model Chat](https://aster.iamwilllee.com/templates/model-chat) is an example of a one-time template sale with provider-hosted checkout and ZIP delivery. Reuse the workflow with the buyer route and release file for the current product.
+
+- For a one-time file sale, configure or inspect the authorized provider's hosted product, price, buyer-facing link and versioned attachment. Use a separate sandbox product with the release file. Complete a buyer checkout, verify the paid order, receive the receipt and exercise the actual buyer access route (email, order page or portal). Download as the buyer, compare the file byte-for-byte or by SHA-256, and verify archive integrity. Repeat delivery checks for a new release file.
+- When authorized and available, open the live checkout from the public purchase entry point and verify the merchant, product, price and currency. Record this as a pre-payment check. Track merchant verification, product review, live activation, actual buyer payment and payout separately. Record completed steps and concrete blockers for the current product. Sandbox delivery evidence stays with the product and version that generated it.
 
 ## Progress and acceptance
 

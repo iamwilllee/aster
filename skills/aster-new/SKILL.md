@@ -1,6 +1,6 @@
 ---
 name: aster-new
-description: Build products with Aster in the current project, inspect new folders or existing applications, initialize safely, develop incrementally, or adopt selected starter upgrades with acceptance evidence. Use when a user asks to build a site with Aster or update its foundation. Preserve existing files and project rules.
+description: Build products with Aster in the current project, including sandbox billing and hosted digital-product checkout and delivery. Use for new Aster sites, incremental work in existing apps, or selected starter upgrades with acceptance evidence. Preserve existing files and project rules.
 ---
 
 # Build a product with Aster
@@ -74,7 +74,7 @@ Read [Modules](../../docs/en/MODULES.md). Select database/auth/emailPassword/goo
 
 ## Cloud and progressive cost
 
-- Read [Payments](../../docs/en/PAYMENTS.md) before collection work. Evaluate the actual product/operator region, individual/sole-proprietor/company status, existing approval and settlement methods; never fix the maintainer's identity into the template or infer unknown eligibility. Stripe/Creem remain TEST ONLY. Record payment-provider=stripe|creem, align BILLING_PROVIDER and retain legacy records/products/secrets/portals/webhooks via BILLING_LEGACY_PROVIDERS. Validate each real sandbox separately with billing-test-live / billing-creem-test-live. Code, mocks, identity review, settlement eligibility and received payouts are separate evidence. Other providers need adapters, not just different keys. Do not offer unsupported Creem checkout-expiry automation.
+- For payments, first identify what the buyer receives. Use the in-app billing module for account entitlements (Creem sandbox subscriptions, with reconciliation for existing Stripe records). For a one-time ZIP sale such as Model Chat, use hosted checkout and verify buyer delivery. Enable in-app billing only when the product needs account entitlements. Follow [Payment setup and acceptance](references/workflow.md#payment-setup-and-acceptance) and [Payments](../../docs/en/PAYMENTS.md).
 - Select login methods during requirements: default display name/email/password when email auth is needed; Google deferred unless requested. Display name is not username login. A username flow needs separate identity/uniqueness/recovery design, not weakened verification.
 - Sequence: requirements → local implementation → staging mail/selected OAuth configuration → real delivery/registration/reset/session or Google callback acceptance → production. Read [Deployment](../../docs/en/DEPLOYMENT.md); require current-product auth-email-live/auth-google-live provider/real evidence only for selected methods. Showcase needs neither. Hiding an unconfigured selected provider is not completion.
 - deploy:check is local. Actual deploy checks target remote secret **names** and selected D1 migration history/integrity before build/publish; it does not migrate or prove provider behavior. Data-only staging may keep registration closed until mail is ready. Visitors must not see setup diagnostics. Plan-only permission authorizes none of these cloud mutations.

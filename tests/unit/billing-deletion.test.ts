@@ -9,7 +9,8 @@ import {
   reviewBilling,
 } from '../../src/modules/billing/deletion.server'
 import { accountLifecycle } from '../../src/modules/auth/lifecycle.server'
-import { checkout, webhook } from '../../src/modules/billing/billing.server'
+import { webhook } from '../../src/modules/billing/billing.server'
+import { checkout } from '../../src/modules/billing/stripe.server'
 
 const mocks = vi.hoisted(() => ({
   getSession: vi.fn(),

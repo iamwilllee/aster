@@ -8,9 +8,9 @@
 
 Aster 是一个全栈 Web 产品模板：TanStack Start + React + TypeScript，运行在 Cloudflare Workers 与 D1，账号用 Better Auth，数据层用 Drizzle，界面来自设计系统 [Flatpack](https://github.com/iamwilllee/flatpack)。它自带一个 Agent Skill：你用一句话描述需求，Agent 就能在当前目录初始化出一个独立、可本地运行的产品。
 
-**v0.2.0-beta.1 · MIT · 无支付公开预览版**
+**v0.2.0-beta.2 · MIT · 公开预览版 · 可选 Creem 沙箱**
 
-[官网](https://aster.iamwilllee.com/) · [开始使用](#先跑起本地预览) · [交给 Agent](#让-agent-接着做) · [版本说明](https://github.com/iamwilllee/aster/releases/tag/v0.2.0-beta.1)
+[官网](https://aster.iamwilllee.com/) · [开始使用](#先跑起本地预览) · [交给 Agent](#让-agent-接着做) · [版本说明](https://github.com/iamwilllee/aster/releases/tag/v0.2.0-beta.2)
 
 <sub>封面为 AI 概念配图，不是软件界面。</sub>
 
@@ -38,7 +38,7 @@ Aster 是一个全栈 Web 产品模板：TanStack Start + React + TypeScript，�
 需要 **Node.js 22.12 以上（CI 验证 24）、pnpm 12.11.2**。本地核心流程不需要 Cloudflare、邮件或支付账户。
 
 ```sh
-git clone --branch v0.2.0-beta.1 --depth 1 https://github.com/iamwilllee/aster.git
+git clone --branch v0.2.0-beta.2 --depth 1 https://github.com/iamwilllee/aster.git
 cd aster
 pnpm install --frozen-lockfile
 pnpm setup
@@ -74,12 +74,12 @@ CLI 准备底座与示例，业务功能由 Agent 继续完成。已有 README �
 
 ## 现状与限制
 
-- 支付默认关闭。Stripe / Creem 只是实验性的 TEST 适配，不属于正式收款支持。
+- 支付默认关闭。可选支付模块的新结账使用 Creem 沙箱。已有 Stripe 测试订阅保留客户门户和签名回调。
 - AI 与用量账本尚未接入。
 - Google 登录、私有图片、内容管理是可选模块，不是每个新产品默认启用。
 - 开源许可免费；云服务、域名、邮件、模型等费用另算，不承诺完整产品永久零成本运行。
 
-详见[模块选择](docs/MODULES.md)、[版本边界](docs/releases/0.2.0-beta.1.md)、[成本](docs/COSTS.md)。
+详见[模块选择](docs/MODULES.md)、[版本边界](docs/releases/0.2.0-beta.2.md)、[成本](docs/COSTS.md)。
 
 <details>
 <summary>维护者：检查、恢复与部署</summary>

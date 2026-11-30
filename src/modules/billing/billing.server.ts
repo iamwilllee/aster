@@ -15,7 +15,7 @@ export function billingStatus() {
   return provider === 'creem'
     ? creemStatus()
     : provider === 'stripe'
-      ? { name: 'stripe' as const, ...stripe.stripeStatus() }
+      ? { name: 'stripe' as const, ...stripe.stripeStatus(), enabled: false, ready: false }
       : {
           name: 'unsupported' as const,
           enabled: false,
@@ -68,7 +68,7 @@ export async function getBilling(userId: string) {
 }
 export async function checkout(userId: string, email: string, locale: Locale = 'en') {
   const provider = paymentProvider(env)
-  if (!provider) throw new HttpError(503, 'error_payment_provider')
+  if (provider !== 'creem') throw new HttpError(503, 'error_payment_provider')
   if ((await getBilling(userId)).plan === 'pro')
     throw new HttpError(409, 'error_active_subscription')
   const conflict = await database()
@@ -78,9 +78,7 @@ export async function checkout(userId: string, email: string, locale: Locale = '
     .bind(userId, provider, userId, provider)
     .first()
   if (conflict) throw new HttpError(409, 'error_payment_switch_pending')
-  return provider === 'creem'
-    ? creemCheckout(userId, email, locale)
-    : stripe.checkout(userId, email, locale)
+  return creemCheckout(userId, email, locale)
 }
 export async function portal(userId: string, locale: Locale = 'en', chosen?: string) {
   const provider = chosen ?? paymentProvider(env)

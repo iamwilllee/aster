@@ -77,7 +77,7 @@ async function request<T extends z.ZodType>(
   // Fixed sandbox host, no redirects or automatic retries. Never log provider bodies or keys.
   const response = await fetch('https://test-api.creem.io' + path, {
     method: data === undefined ? 'GET' : 'POST',
-    redirect: 'error',
+    redirect: 'manual',
     signal: AbortSignal.timeout(5000),
     headers: {
       'x-api-key': env.CREEM_API_KEY!,
@@ -137,13 +137,20 @@ export async function creemCheckout(userId: string, email: string, locale: Local
     success_url: env.APP_ORIGIN + localizePath('/app/billing', locale),
     metadata: { userId },
   })
-  if (
-    result.request_id !== nonce ||
-    reference(result.product) !== env.CREEM_PRODUCT_ID ||
-    !result.checkout_url
-  )
+  if (reference(result.product) !== env.CREEM_PRODUCT_ID || !result.checkout_url)
     throw new HttpError(503, 'error_payment_response')
   const url = safeUrl(result.checkout_url)
+  // Creem can omit request_id from the creation response and return it on retrieval.
+  const confirmed =
+    result.request_id !== undefined
+      ? result
+      : await request('/v1/checkouts?checkout_id=' + encodeURIComponent(result.id), checkoutSchema)
+  if (
+    confirmed.id !== result.id ||
+    confirmed.request_id !== nonce ||
+    reference(confirmed.product) !== env.CREEM_PRODUCT_ID
+  )
+    throw new HttpError(503, 'error_payment_response')
   const saved = await db.batch([
     db
       .prepare(

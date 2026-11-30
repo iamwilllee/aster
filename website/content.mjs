@@ -1,4 +1,4 @@
-export const release = 'v0.2.0-beta.1'
+export const release = 'v0.2.0-beta.2'
 export const repository = 'https://github.com/iamwilllee/aster'
 export const install = `git clone --branch ${release} --depth 1 ${repository}.git aster
 cd aster
@@ -89,7 +89,7 @@ export const content = {
       ],
     ],
     scope:
-      'Current release: a non-payment public preview. Stripe/Creem adapters remain experimental TEST code. AI and usage billing are not built in.',
+      'Current release: a public preview with optional Creem sandbox checkout. Stripe remains for existing test billing. AI and usage billing are not built in.',
     startTitle: 'Your next project<br>starts with context.',
     startIntro:
       'Prepare the source once. Then open your product directory and tell the agent what you want to build.',
@@ -215,7 +215,7 @@ export const content = {
       ],
     ],
     scope:
-      '当前版本为无支付公开预览版。Stripe / Creem 仅保留实验 TEST 代码；AI 与用量计费尚未内置。',
+      '当前为公开预览版，支付默认关闭，可选 Creem 沙箱。Stripe 保留存量测试账务处理。AI 与用量计费尚未内置。',
     startTitle: '下一个产品，<br>从上下文开始。',
     startIntro: '先准备一次底座源码。然后打开你的产品目录，直接告诉 Agent 你想做什么。',
     prerequisite: 'Node.js 24 · pnpm 12.11.2 · 支持 Skill 的 Agent',

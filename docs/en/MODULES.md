@@ -18,14 +18,14 @@ starter.project.json.modules holds user/context/default provenance, checked agai
 | google        | Requires auth, not mail                                                                                        |
 | mail          | CF/Brevo/Resend adapters; local inbox also needs database                                                      |
 | projects      | Private sample projects; requires auth/database                                                                |
-| billing       | Stripe/Creem TEST ONLY; requires auth/database; separate from new-checkout switch                              |
+| billing       | Creem sandbox checkout; requires auth/database; separate from new-checkout switch                              |
 | files         | Private PNG/JPEG/WebP/avatars/covers; requires auth/database and selected private R2; [Files](FILES.md)        |
 | content       | Article/help/announcement drafts/publishing; requires auth/database, files for covers; [Content](CONTENT.md)   |
 | ai / usage    | Not implemented; stay false. Required product needs remain pending until implementation/policy/live acceptance |
 
 Disabled code/dependencies may remain available for later adoption; this is not a promise to remove all bundled artifacts. Close direct routes/APIs as well as buttons. Public showcases do not query auth/D1. Disabling never deletes existing databases/migrations/data.
 
-Evaluate region/individual/sole-proprietor/company/settlement under [Payments](PAYMENTS.md). Stripe/Creem TEST use explicit BILLING_PROVIDER. Other providers need actual adapters; do not make the maintainer's identity/provider universal.
+Evaluate region/individual/sole-proprietor/company/settlement under [Payments](PAYMENTS.md). New in-app checkout uses BILLING_PROVIDER=creem; keep Stripe reconciliation for existing test billing. Other providers need actual adapters; do not make the maintainer's identity/provider universal.
 
 ## Starting profiles
 

@@ -215,20 +215,20 @@ export async function doctor(root, { portProbe = probePort, pnpmVersion } = {}) 
   const paymentConfigured = provider && paymentSecrets(provider).every(present)
   add(
     'billing',
-    !provider || vars.STRIPE_SECRET_KEY?.startsWith('sk_live_')
+    (features.billing && provider !== 'creem') || vars.STRIPE_SECRET_KEY?.startsWith('sk_live_')
       ? 'error'
       : features.billing && paymentConfigured
         ? 'warn'
         : 'unknown',
-    !provider
-      ? 'BILLING_PROVIDER 仅支持 stripe 或 creem'
+    features.billing && provider !== 'creem'
+      ? '新测试结账要求 BILLING_PROVIDER=creem；Stripe 存量账务通过 BILLING_LEGACY_PROVIDERS 保留'
       : vars.STRIPE_SECRET_KEY?.startsWith('sk_live_')
         ? '禁止使用 Stripe live 密钥'
         : !features.billing
           ? '支付模块未选；不要求新支付配置或验收'
           : paymentConfigured
             ? `本地 ${provider} 配置存在；仅测试，真实结账/回调/审核/结算分别待验收`
-            : `${provider} 测试待配置：${paymentSecrets(provider).join('、')}；新结账另需 BILLING_ENABLED`,
+            : `${provider} 测试待配置：${paymentSecrets('creem').join('、')}；新结账另需 BILLING_ENABLED`,
   )
   if (features.content)
     add('content', 'warn', '内容模块已选；核对管理员权限、已发布页面及 content-live 真实环境验收')

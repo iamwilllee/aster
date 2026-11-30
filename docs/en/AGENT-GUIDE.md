@@ -2,9 +2,9 @@
 
 [中文](../AGENT-GUIDE.md)
 
-For v0.2.0-beta.1 non-payment public preview, start with $aster-new or pnpm aster:new. Manual copying/long prompts remain fallback options. Describe the product in the already opened project; current directory is the default, with explicit new paths supported.
+For v0.2.0-beta.2 public preview, start with $aster-new or pnpm aster:new. Manual copying/long prompts remain fallback options. Describe the product in the already opened project; current directory is the default, with explicit new paths supported.
 
-Choose [Modules](MODULES.md) first: showcase for public pages, web-app for private data/accounts, AI only as separately implemented requirements. [Payments](PAYMENTS.md) evaluates actual operator region/entity/settlement; Stripe/Creem remain test-only with explicit provider and preserved legacy duties. Other adapters are pending, not approved merchants.
+Choose [Modules](MODULES.md) first: showcase for public pages, web-app for private data/accounts, AI only as separately implemented requirements. [Payments](PAYMENTS.md) evaluates actual operator region/entity/settlement. New checkout uses Creem sandbox and retains existing Stripe test billing duties. Other adapters are pending, not approved merchants.
 
 For UI, plan [Pages](PAGE-BLUEPRINTS.md), [Typography](FRONTEND.md#typography-and-reading-clarity), [Motion](FRONTEND.md#page-motion) and [Brand](BRAND-WORKFLOW.md), preserving context/identity. Reuse blueprints and RevealGroup appropriately; fictional/in-memory examples and static screenshots are not real product or temporal acceptance.
 

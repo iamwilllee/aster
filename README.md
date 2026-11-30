@@ -8,9 +8,9 @@ English · [简体中文](README.zh-CN.md)
 
 Aster is a full-stack web product template: TanStack Start + React + TypeScript on Cloudflare Workers and D1, with Better Auth for accounts, Drizzle for data, and the [Flatpack](https://github.com/iamwilllee/flatpack) design system for the UI. It ships an Agent Skill. Describe what you want in one sentence and your agent initializes a standalone product that runs locally.
 
-**v0.2.0-beta.1 · MIT · public preview without payments**
+**v0.2.0-beta.2 · MIT · public preview · optional Creem sandbox**
 
-[Website](https://aster.iamwilllee.com/) · [Get started](#run-the-local-preview) · [Hand it to an agent](#let-an-agent-take-over) · [Release notes](https://github.com/iamwilllee/aster/releases/tag/v0.2.0-beta.1)
+[Website](https://aster.iamwilllee.com/) · [Get started](#run-the-local-preview) · [Hand it to an agent](#let-an-agent-take-over) · [Release notes](https://github.com/iamwilllee/aster/releases/tag/v0.2.0-beta.2)
 
 <sub>The cover is an AI concept image, not a screenshot of the software.</sub>
 
@@ -38,7 +38,7 @@ For an existing app, Aster inspects it first and adopts modules incrementally. Y
 Requires **Node.js 22.12 or later (CI verifies 24) and pnpm 12.11.2**. The core local flow needs no Cloudflare, mail or payment account.
 
 ```sh
-git clone --branch v0.2.0-beta.1 --depth 1 https://github.com/iamwilllee/aster.git
+git clone --branch v0.2.0-beta.2 --depth 1 https://github.com/iamwilllee/aster.git
 cd aster
 pnpm install --frozen-lockfile
 pnpm setup
@@ -74,12 +74,12 @@ The CLI prepares the base and examples. The agent builds the business features. 
 
 ## Status and limits
 
-- Payments are off by default. Stripe and Creem are experimental TEST adapters, not supported production billing.
+- Payments are off by default. The optional billing module opens new checkout through Creem sandbox. Existing Stripe test subscriptions retain their portals and signed callbacks.
 - AI and the usage ledger are not connected yet.
 - Google sign-in, private images and content management are optional modules, not defaults for every product.
 - The license is free. Cloud, domain, mail and model costs are separate, and a full product is not promised to run at zero cost forever.
 
-See [module selection](docs/en/MODULES.md), [release scope](docs/en/releases/0.2.0-beta.1.md) and [costs](docs/en/COSTS.md).
+See [module selection](docs/en/MODULES.md), [release scope](docs/en/releases/0.2.0-beta.2.md) and [costs](docs/en/COSTS.md).
 
 <details>
 <summary>Maintainers: checks, recovery and deployment</summary>

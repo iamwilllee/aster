@@ -2,13 +2,13 @@
 
 [English](en/AGENT-GUIDE.md)
 
-适用版本：v0.2.0-beta.1 公开预览版；默认无支付。推荐入口是 `$aster-new` Skill 或 `pnpm aster:new`，手动复制和长提示词保留为备用方式。直接在已打开的项目里提供产品需求即可；默认使用当前目录，也接受你指定的新路径。
+适用版本：v0.2.0-beta.2 公开预览版；默认无支付。推荐入口是 `$aster-new` Skill 或 `pnpm aster:new`，手动复制和长提示词保留为备用方式。直接在已打开的项目里提供产品需求即可；默认使用当前目录，也接受你指定的新路径。
 
 Skill 与执行参考用英文维护；交流、需求和人工交接仍跟随用户语言。英文指南位于 `docs/en/`，原中文路径保持兼容。
 
 先按 [能力选择](MODULES.md) 判断产品是否需要账号、数据、邮件或支付。公开展示站可使用 showcase；普通数据应用用 web-app；AI 仅在需求明确时另行开发接入。
 
-需要收款时先读 [支付主体与供应商选型](PAYMENTS.md)。个人、个体工商户和公司均是目标用户；按当前产品的地区、主体和结算条件选择渠道。现阶段有 Stripe / Creem 测试适配，按产品的 payment-provider 决策配置 BILLING_PROVIDER，保留旧渠道账务与密钥。其他渠道保持待开发；代码和模拟测试不能当成真实商户验收。
+需要收款时先读 [支付主体与供应商选型](PAYMENTS.md)。个人、个体工商户和公司均是目标用户；按当前产品的地区、主体和结算条件选择渠道。新增结账使用 Creem 沙箱，保留既有 Stripe 测试账务与密钥。其他渠道保持待开发；代码和模拟测试不能当成真实商户验收。
 
 页面与内容开发先读 [页面蓝图](PAGE-BLUEPRINTS.md)：按用户任务规划逐页内容，再选择官网、目录阅读、数据工作台或组合；本地样例 `/dev/blueprints` 可直接体验。保留已有品牌，按需采用，真实产品不继承虚构内容和内存保存语义。
 
@@ -150,17 +150,17 @@ Agent 按下面顺序开发并记录必要决定：
 
 ## 需求应该落到哪里
 
-| 需求                         | 优先查看或修改                                                                                                     | 约定                                            |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| 产品名称、描述、套餐项目上限 | `src/config/site.ts`                                                                                               | 文案与服务端限制同步                            |
-| 首页、套餐与工作台页面       | `src/routes`                                                                                                       | 复用文件路由和受保护 `/app`                     |
-| 主题、图标、表单组件         | `src/styles.css`、`src/styles/flatpack.css`（Flatpack 同步，勿手改）、`src/config/brand.json`、`src/components/ui` | 复用 tokens、Base UI、Lucide                    |
-| 中英文文案                   | `src/i18n/en.json`、`zh.json`                                                                                      | 两份字典同步，运行 `pnpm locale:check`          |
-| 新业务模块                   | `src/modules`、`src/server/api.server.ts`                                                                          | 复用请求校验、授权和业务限流                    |
-| 数据模型                     | `src/db/schema.ts`、`migrations`                                                                                   | Drizzle 生成新迁移，私有数据关联用户            |
-| 邮箱与 Google 登录           | `src/modules/auth`、`src/modules/mail`                                                                             | 按请求构建认证，未配置时诚实提示                |
-| 支付                         | `src/modules/billing`                                                                                              | Stripe / Creem TEST，验签并读取当前状态决定权益 |
-| 云资源与环境                 | `wrangler.jsonc`、本地私有配置                                                                                     | staging/production 独立，秘密不用 JSON vars     |
+| 需求                         | 优先查看或修改                                                                                                     | 约定                                                       |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- |
+| 产品名称、描述、套餐项目上限 | `src/config/site.ts`                                                                                               | 文案与服务端限制同步                                       |
+| 首页、套餐与工作台页面       | `src/routes`                                                                                                       | 复用文件路由和受保护 `/app`                                |
+| 主题、图标、表单组件         | `src/styles.css`、`src/styles/flatpack.css`（Flatpack 同步，勿手改）、`src/config/brand.json`、`src/components/ui` | 复用 tokens、Base UI、Lucide                               |
+| 中英文文案                   | `src/i18n/en.json`、`zh.json`                                                                                      | 两份字典同步，运行 `pnpm locale:check`                     |
+| 新业务模块                   | `src/modules`、`src/server/api.server.ts`                                                                          | 复用请求校验、授权和业务限流                               |
+| 数据模型                     | `src/db/schema.ts`、`migrations`                                                                                   | Drizzle 生成新迁移，私有数据关联用户                       |
+| 邮箱与 Google 登录           | `src/modules/auth`、`src/modules/mail`                                                                             | 按请求构建认证，未配置时诚实提示                           |
+| 支付                         | `src/modules/billing`                                                                                              | Creem 沙箱和 Stripe 存量测试账务，按验签与回读状态更新权益 |
+| 云资源与环境                 | `wrangler.jsonc`、本地私有配置                                                                                     | staging/production 独立，秘密不用 JSON vars                |
 
 示例项目的 Free 3 / Pro 50 限额、项目状态和列表上限都是示例业务规则。换成新业务时需要重新定义并发配额和权限，不能仅改页面文字；不要为了测试通过关闭服务端配额或认证。
 
@@ -249,7 +249,7 @@ Agent 最终应该交付：
 
 账号管理复用 [账号安全设置](ACCOUNT-SECURITY.md)：既有设置页支持按实际凭据改密、设备摘要及撤销其他会话；只返回非凭据会话 ID，改密轮换 Cookie，不把 SDK 原生 token JSON 返回客户端。旧产品应合并完整鉴权/API/UI/词典依赖并回归，原生 `authClient.listSessions/changePassword/revokeSession` HTTP 调用需迁移到私有接口，不能只复制界面。
 
-邮箱认证、本地开发邮件、私有 CRUD、工作台、双语/主题、项目限额、用户运营、最小操作记录和测试支付同步代码已经存在。Google 和 CF 邮件已接线，仍需新产品自己的账号配置和真实验收；Stripe / Creem 均只支持测试环境，按 PAYMENTS.md 分别验收。
+邮箱认证、本地开发邮件、私有 CRUD、工作台、双语/主题、项目限额、用户运营、最小操作记录和测试支付同步代码已经存在。Google 和 CF 邮件已接线，仍需新产品自己的账号配置和真实验收；新增站内结账使用 Creem 沙箱，按 PAYMENTS.md 为当前产品验收。
 
 个人数据导出与账号注销见 [账号生命周期](ACCOUNT-LIFECYCLE.md)：有支付历史时重新核对平台，核对通过后原子归档；未知/未解决账务仍拦截。新业务必须扩展所属数据的导出/清理范围。升级采用新增迁移、完整认证钩子、结账预留和归档回调处理；旧的未完成邮箱验证链接需重发。
 

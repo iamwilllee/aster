@@ -48,7 +48,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        profile: [default, web-app, showcase, google-only]
+        profile: [default, web-app, showcase, google-only, creem]
     steps:
       - uses: actions/checkout@v7.0.1
         with:

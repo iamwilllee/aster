@@ -10,8 +10,8 @@
         "zh": "Agent 使用指南"
       },
       "translation": {
-        "sourceSha256": "fd4b3b9e81c2fefa84aa55de87226ee69b83b51e362bc658fcdf3b254ca3b33f",
-        "englishSha256": "24649ea4203bfe4553c4b77618446c1b74e2058e9e339be43d67cc77d904ee54"
+        "sourceSha256": "8a720d39dfca6e05d10849c953e9d9af734cb9c35707279bb141cb60744a9407",
+        "englishSha256": "cacad7bee2e8a8ec1948328e311d548808717bc3759c60534f4c9827006d7484"
       }
     },
     {
@@ -23,8 +23,8 @@
         "zh": "能力选择"
       },
       "translation": {
-        "sourceSha256": "33c07bd5ffa9166132bb814c925a92f9e5698b613b3554e160145dcce310cd9e",
-        "englishSha256": "3c56ec34c3f881c5faf46dc884b5d768ed14b45ef6617796a23637c8a1ef3703"
+        "sourceSha256": "da372c283046841ceb97f86efbb23a21e1adac024b673ec36f1e6f03583acdbe",
+        "englishSha256": "308b02d6ed578871764cbf0e7bb9f4be764c5f5485dc1626a2cc93551d7a320e"
       }
     },
     {
@@ -49,8 +49,8 @@
         "zh": "需求与交接模板"
       },
       "translation": {
-        "sourceSha256": "a3a7b39e15e8b863b790240049256610df122ff7ad158711c22267370b3c6f98",
-        "englishSha256": "503f992f9bf97ede6fe1d13b8fcba70bda16b667f345998ff477105168b6d4a9"
+        "sourceSha256": "2c83044153bb6f060e6c07719b597d10b0338ea0234ece4647054008aa1ded94",
+        "englishSha256": "64a4ab9874cd69173b26bd6c10598f7871781043772cc4570f29c8b5d3823a07"
       }
     },
     {
@@ -257,8 +257,8 @@
         "zh": "部署指南"
       },
       "translation": {
-        "sourceSha256": "81e404dab533dc06d2fcf859517e2736572bf10bb13f310e83fa8b38e5884ba6",
-        "englishSha256": "e2e820e3d1d2516c6f4d506576d54fe95bafb3d337ae83993b374336942d76ab"
+        "sourceSha256": "0767e5dd7556f2bee9ffa57ccb7a16d2acded669fb5873e02353d442f12d1fa9",
+        "englishSha256": "88c1025725b2d89436d9885444e3b236bb55ff246748f0392eb733a2a9479c47"
       }
     },
     {
@@ -270,8 +270,8 @@
         "zh": "支付选型"
       },
       "translation": {
-        "sourceSha256": "009b4d0ca9ea258da7094b85d272c0d5d25339484eed110bc98d58f95ba50797",
-        "englishSha256": "0ede42bda3823de40de67d62b06c804d97a5534a456e06dc695919a7cd148230"
+        "sourceSha256": "71a35d11791fe66845530145e12e531de2b457926227e07e20de402f4a728766",
+        "englishSha256": "2aa86ee60aeb3f89b27819c1c6236b951f2d8ea1d31b4b49093bd7ddfc01f5e8"
       }
     },
     {
@@ -324,6 +324,19 @@
       "translation": {
         "sourceSha256": "0670814965f53f218ceb608a2800efc863c14e3f08633d7938ca1f8c497f88ad",
         "englishSha256": "978c03931744539c3eaab91643279501bff23eae26622913002e3e90a1524410"
+      }
+    },
+    {
+      "slug": "release-0-2-beta-2",
+      "file": "releases/0.2.0-beta.2.md",
+      "title": {
+        "en": "v0.2.0-beta.2",
+        "zh": "v0.2.0-beta.2 版本说明"
+      },
+      "group": "maintenance",
+      "translation": {
+        "sourceSha256": "5847fe759b627c475dc2223acbf8cd942dfc882b61863b7d7a71816dd0d843a9",
+        "englishSha256": "2c1049dae73c9af5e39a55968ac311e95ca8a563ac97d998eee263bb25466c1d"
       }
     }
   ]

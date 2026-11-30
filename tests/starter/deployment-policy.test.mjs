@@ -193,6 +193,13 @@ test('Creem selection requires its own sandbox evidence and secrets, retaining e
     result.problems.some((problem) => problem.includes('billing-creem-test-live')),
     false,
   )
+  base.vars.BILLING_PROVIDER = 'stripe'
+  assert.ok(
+    deploymentPolicy(base, undefined, selected, flags).problems.some((problem) =>
+      problem.includes('Select BILLING_PROVIDER=creem'),
+    ),
+  )
+  base.vars.BILLING_PROVIDER = 'creem'
   base.vars.BILLING_LEGACY_PROVIDERS = 'unknown'
   assert.ok(
     deploymentPolicy(base, undefined, selected, flags).problems.some((problem) =>

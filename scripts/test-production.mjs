@@ -66,7 +66,7 @@ writeFileSync(
       MAIL_MODE: 'disabled',
       MAIL_FROM: 'Aster <no-reply@example.invalid>',
       BILLING_ENABLED: 'false',
-      BILLING_PROVIDER: profile === 'creem' ? 'creem' : 'stripe',
+      BILLING_PROVIDER: 'creem',
       GOOGLE_AUTH_ENABLED: features.google ? 'true' : 'false',
       PUBLIC_INDEXABLE: 'false',
     },

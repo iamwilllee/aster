@@ -27,7 +27,10 @@ let requestId = 'fixture-request',
   product = 'prod_fixture',
   badUrl = false,
   badOwner = false,
+  omitCreateRequestId = false,
+  badRetrievedRequestId = false,
   mode = 'test',
+  periodEnd = new Date(),
   txStatus = 'paid'
 let reads = 0
 const origin = 'http://127.0.0.1:3100',
@@ -38,7 +41,7 @@ const payloadSub = () => ({
   product,
   customer: 'cust_fixture',
   status: subStatus,
-  current_period_end_date: new Date(Date.now() + 3600000).toISOString(),
+  current_period_end_date: periodEnd.toISOString(),
   metadata: { userId: badOwner ? 'b' : 'a' },
   last_transaction: { status: txStatus },
 })
@@ -73,7 +76,10 @@ beforeEach(async () => {
   product = 'prod_fixture'
   badUrl = false
   badOwner = false
+  omitCreateRequestId = false
+  badRetrievedRequestId = false
   mode = 'test'
+  periodEnd = new Date(Date.now() + 3600_000)
   txStatus = 'paid'
   reads = 0
   Object.assign(env, {
@@ -126,7 +132,7 @@ beforeEach(async () => {
     if (url.origin !== 'https://test-api.creem.io')
       return Promise.reject(new Error('Unexpected external network'))
     expect(new Headers(init?.headers).get('x-api-key')).toBe('fixture-test-api-key')
-    expect(init?.redirect).toBe('error')
+    expect(init?.redirect).toBe('manual')
     if (url.pathname === '/v1/checkouts' && init?.method === 'POST') {
       if (typeof init.body !== 'string') throw new Error('Expected JSON request body')
       const data = JSON.parse(init.body) as {
@@ -137,9 +143,22 @@ beforeEach(async () => {
       requestId = data.request_id
       expect(data.metadata).toEqual({ userId: 'a' })
       expect(data.product_id).toBe('prod_fixture')
-      return Promise.resolve(Response.json(payloadCheckout()))
+      return Promise.resolve(
+        Response.json({
+          ...payloadCheckout(),
+          request_id: omitCreateRequestId ? undefined : requestId,
+        }),
+      )
     }
-    if (url.pathname === '/v1/checkouts') return Promise.resolve(Response.json(payloadCheckout()))
+    if (url.pathname === '/v1/checkouts') {
+      expect(url.searchParams.get('checkout_id')).toBe('ch_fixture')
+      return Promise.resolve(
+        Response.json({
+          ...payloadCheckout(),
+          request_id: badRetrievedRequestId ? 'different-request' : requestId,
+        }),
+      )
+    }
     if (url.pathname === '/v1/subscriptions') return Promise.resolve(Response.json(payloadSub()))
     if (url.pathname === '/v1/customers/billing') {
       if (typeof init?.body !== 'string') throw new Error('Expected JSON request body')
@@ -209,6 +228,23 @@ it('creates a sandbox checkout but never grants access from a return or unsigned
   ).rejects.toMatchObject({ status: 400 })
   expect(reads).toBe(before)
 })
+it('confirms a sandbox checkout when creation omits the request ID', async () => {
+  omitCreateRequestId = true
+  expect(await checkout('a', 'a@example.test')).toEqual({
+    url: 'https://www.creem.io/test/payment/fixture',
+  })
+  expect(reads).toBe(2)
+  expect((await getBilling('a')).plan).toBe('free')
+})
+it('rejects a mismatched request ID on checkout retrieval', async () => {
+  omitCreateRequestId = true
+  badRetrievedRequestId = true
+  await expect(checkout('a', 'a@example.test')).rejects.toMatchObject({ status: 503 })
+  expect(reads).toBe(2)
+  expect(
+    await runtime.db.prepare("SELECT id FROM checkout WHERE id='creem:ch_fixture'").first(),
+  ).toBeNull()
+})
 it('verifies raw HMAC, freshly retrieves state, isolates owners and deduplicates events in a provider namespace', async () => {
   await pay()
   expect((await getBilling('a')).plan).toBe('pro')
@@ -249,6 +285,22 @@ it('out-of-order subscription events wait for an owned checkout; canceled and re
   await webhook(await event('subscription.paid', 'evt_refund'))
   expect((await getBilling('a')).plan).toBe('free')
 })
+it('uses the new provider period after a paid renewal and removes access at scheduled expiry', async () => {
+  await pay()
+  const initialPeriodEnd = Math.floor(periodEnd.getTime() / 1000)
+  expect((await getBilling('a')).subscription?.currentPeriodEnd).toBe(initialPeriodEnd)
+
+  periodEnd = new Date(periodEnd.getTime() + 3600_000)
+  await webhook(await event('subscription.paid', 'evt_renewal'))
+  expect((await getBilling('a')).subscription?.currentPeriodEnd).toBe(initialPeriodEnd + 3600)
+  expect((await getBilling('a')).plan).toBe('pro')
+  expect((await getBilling('b')).plan).toBe('free')
+
+  subStatus = 'scheduled_cancel'
+  periodEnd = new Date(Date.now() - 60_000)
+  await webhook(await event('subscription.scheduled_cancel', 'evt_expired_period'))
+  expect((await getBilling('a')).plan).toBe('free')
+})
 it('test-only mode and URL validation reject live payloads and off-platform redirects', async () => {
   await expect(
     webhook(await event('checkout.completed', 'evt_live', 'prod')),
@@ -276,6 +328,8 @@ it('provider selection does not silently fall back; portal access uses only the 
 it('changing new checkout preserves legacy entitlements and accepts legacy provider callbacks', async () => {
   await pay()
   Object.assign(env, { BILLING_PROVIDER: 'stripe' })
+  expect(billingStatus().ready).toBe(false)
+  await expect(checkout('b', 'b@example.test')).rejects.toMatchObject({ status: 503 })
   expect((await getBilling('a')).plan).toBe('pro')
   expect((await getBilling('a')).subscriptions[0]?.provider).toBe('creem')
   subStatus = 'canceled'

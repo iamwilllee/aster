@@ -50,7 +50,7 @@ Initialization creates PROJECT.md at the product root. For manual use, copy/rena
 - cloud-cost-policy: free-first default, current local/free-data/auth-validation/evidence-based-upgrade stage.
 - Target account: Free/existing Paid/unknown; read-only shared-quota/usage checks.
 - Mail: explicit/working service first; otherwise verified suitable existing CF Paid/sending eligibility or preference/environment-selected Brevo/Resend. Record mail-provider and actual [Mail](../MAIL.md) acceptance.
-- Payment only if needed: actual region/entity/approved accounts/product/owned settlement under [Payments](../PAYMENTS.md). Record stripe|creem test provider/provenance, separating implementation/sandbox/approval/payout, without identity documents/account details.
+- Payment only if needed: actual region/entity/approved accounts/product/owned settlement under [Payments](../PAYMENTS.md). Record Creem sandbox selection and provenance, separating implementation/sandbox/approval/payout, without identity documents/account details.
 - Costs: service/free/excess/card/plan/official URL/date, estimates/measured CPU/requests/rows/storage/mail/model usage, upgrade triggers.
 
 See [Costs](../COSTS.md). Data hosting and outbound mail are separate choices; preserve verification/ownership strength rather than weakening security to fit a free tier.

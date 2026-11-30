@@ -3,7 +3,8 @@ import { Miniflare } from 'miniflare'
 import { readFile, readdir } from 'node:fs/promises'
 import Stripe from 'stripe'
 import { env } from 'cloudflare:workers'
-import { webhook, getBilling, checkout } from '../../src/modules/billing/billing.server'
+import { webhook, getBilling } from '../../src/modules/billing/billing.server'
+import { checkout } from '../../src/modules/billing/stripe.server'
 import { handleApi } from '../../src/server/api.server'
 
 // Exercise billing itself even when a generated product has opted out of that module.

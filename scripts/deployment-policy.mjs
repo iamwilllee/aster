@@ -128,11 +128,10 @@ export function deploymentPolicy(base, target, plan, selected) {
   if (selected && features.billing) {
     const selectedProvider = paymentProvider(vars)
     const providers = paymentProviders(vars)
-    if (!providers)
-      problems.push('Select BILLING_PROVIDER=stripe|creem and valid BILLING_LEGACY_PROVIDERS')
+    if (selectedProvider !== 'creem' || !providers)
+      problems.push('Select BILLING_PROVIDER=creem and valid BILLING_LEGACY_PROVIDERS')
     else for (const provider of providers) requiredSecrets.push(...paymentSecrets(provider))
-    const acceptance =
-      selectedProvider === 'creem' ? 'billing-creem-test-live' : 'billing-test-live'
+    const acceptance = 'billing-creem-test-live'
     if (!target && !verified(acceptance))
       problems.push(
         `Selected ${selectedProvider ?? 'unknown'} test billing needs ${acceptance} real sandbox acceptance before publishing`,

@@ -4,7 +4,7 @@
 
 First read [Modules](MODULES.md). Apply auth/DB/mail/payment requirements only to selected capabilities. Showcase needs no D1/auth secrets/provider registration evidence; Google-only needs no transactional mail. Legacy products retain existing policy until actual runtime capability adoption, not plan-only bypasses.
 
-v0.2.0-beta.1 supports non-payment showcases/ordinary apps first. Nonselected billing needs no payment configuration/evidence. Check operator cloud permissions and complete the actual target acceptance; never send secrets to chat or commit them.
+v0.2.0-beta.2 supports non-payment showcases/ordinary apps first. Nonselected billing needs no payment configuration/evidence. Check operator cloud permissions and complete the actual target acceptance; never send secrets to chat or commit them.
 
 ## 0. Start free-first
 
@@ -67,7 +67,7 @@ Select mail independently under [Mail](MAIL.md): preserve explicit/working servi
 
 For CF, verify account/domain/EMAIL binding and real arbitrary-recipient sending; free Routing is not a substitute. Configure cloudflare mode and verified MAIL_FROM and test localized HTML/text/links/errors and actual receipt, not API acceptance.
 
-Payments follow [Payments](PAYMENTS.md): explicit BILLING_PROVIDER=stripe|creem, test keys/products and legacy obligations via BILLING_LEGACY_PROVIDERS. Creem fixes the sandbox host and needs CREEM_API_KEY/CREEM_WEBHOOK_SECRET/CREEM_PRODUCT_ID. Stripe uses STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET/STRIPE_PRICE_ID, test portal and /api/billing/webhook/stripe (legacy path retained); Creem callback ends /creem. Enable new checkout only in an authorized test target. Disabling it preserves configured portals/signed events. Live keys are unsupported.
+Payments follow [Payments](PAYMENTS.md): explicit BILLING_PROVIDER=creem, test keys/products and legacy obligations via BILLING_LEGACY_PROVIDERS. Creem fixes the sandbox host and needs CREEM_API_KEY/CREEM_WEBHOOK_SECRET/CREEM_PRODUCT_ID. Existing Stripe test billing uses STRIPE_SECRET_KEY/STRIPE_WEBHOOK_SECRET/STRIPE_PRICE_ID, test portal and /api/billing/webhook/stripe (legacy path retained); Creem callback ends /creem. Enable new checkout only in an authorized test target. Disabling it preserves configured portals/signed events. Live keys are unsupported.
 
 ## 3. Check and deploy
 

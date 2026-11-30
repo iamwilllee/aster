@@ -227,11 +227,9 @@ export function createProject({
     theme: visual?.status === 'resolved' ? visual.value : 'sage',
   })
   const payment = productPlan.decisions.find((item) => item.id === 'payment-provider')
-  const billingProvider = payment?.status === 'resolved' ? payment.value : 'stripe'
-  if (selectedFeatures.billing && !['stripe', 'creem'].includes(billingProvider))
-    throw new Error(
-      'Selected payment-provider is not implemented; use stripe or creem in test mode',
-    )
+  const billingProvider = payment?.status === 'resolved' ? payment.value : 'creem'
+  if (selectedFeatures.billing && billingProvider !== 'creem')
+    throw new Error('Selected payment-provider is not implemented; use creem in test mode')
   for (const key of ['database', 'projects', 'emailPassword', 'content'])
     if (!productPlan.modules[key])
       productPlan.modules[key] = {
@@ -316,7 +314,7 @@ export function createProject({
         : `https://${slug}-staging.example.invalid`,
     MAIL_MODE: 'disabled',
     BILLING_ENABLED: 'false',
-    BILLING_PROVIDER: selectedFeatures.billing ? billingProvider : 'stripe',
+    BILLING_PROVIDER: 'creem',
     GOOGLE_AUTH_ENABLED: 'false',
     PUBLIC_INDEXABLE: 'false',
     MAIL_FROM: 'Product <no-reply@example.invalid>',
@@ -362,7 +360,7 @@ export function createProject({
   })
   writeJson(join(target, 'src/config/features.json'), selectedFeatures)
   writeJson(join(target, 'src/config/appearance.json'), appearance)
-  const local = `ENVIRONMENT=local\nAPP_ORIGIN=http://127.0.0.1:3100\nMAIL_MODE=${selectedFeatures.mail && selectedFeatures.database ? 'local' : 'disabled'}\nBILLING_ENABLED=false\nBILLING_PROVIDER=${selectedFeatures.billing ? billingProvider : 'stripe'}\nGOOGLE_AUTH_ENABLED=false\nPUBLIC_INDEXABLE=false\n`
+  const local = `ENVIRONMENT=local\nAPP_ORIGIN=http://127.0.0.1:3100\nMAIL_MODE=${selectedFeatures.mail && selectedFeatures.database ? 'local' : 'disabled'}\nBILLING_ENABLED=false\nBILLING_PROVIDER=${'creem'}\nGOOGLE_AUTH_ENABLED=false\nPUBLIC_INDEXABLE=false\n`
   writeFileSync(
     join(target, '.dev.vars'),
     local +
