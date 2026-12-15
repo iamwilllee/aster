@@ -136,6 +136,15 @@ test('theme and locale entrances preserve mobile/desktop geometry in light and d
         await page.emulateMedia({ colorScheme, reducedMotion: 'no-preference' })
         await page.goto(`${locale === 'zh' ? '/zh/' : '/'}?_style=${theme}`)
         await expect(page.locator('html')).toHaveAttribute('data-visual-theme', theme)
+        await expect(page.locator('html')).toHaveAttribute(
+          'data-fp-theme',
+          theme === 'sage' ? 'verdant' : theme,
+        )
+        const accents =
+          theme === 'sage'
+            ? { light: '#236b4b', dark: '#a6d4aa' }
+            : { light: '#111111', dark: '#f5f5f5' }
+        await expect(page.locator('html')).toHaveCSS('--fp-accent', accents[colorScheme])
         if (colorScheme === 'dark') await expect(page.locator('html')).toHaveClass(/dark/)
         else await expect(page.locator('html')).not.toHaveClass(/dark/)
         await expect(page.locator('h1')).toHaveCSS('opacity', '1')

@@ -7,7 +7,7 @@ Use React, TanStack Router/Query, Tailwind, shadcn/ui base-nova (Base UI) and Lu
 ## Components and brand
 
 - src/components/ui holds editable primitives; shared page elements live in common.tsx.
-- The Flatpack layer (src/styles/flatpack.css) holds colors/radii/fonts/light/dark and the per-theme entrance pace; styles.css only maps Tailwind color names and keeps Aster's card hover; site.ts holds name/descriptions.
+- `pnpm flatpack:sync` updates shared components and base styles in `src/styles/flatpack.css`. Aster keeps the Catalog appearance, both themes’ entrance timings, Tailwind color mappings and card hover styles in `src/styles.css`. Brand names and descriptions live in `src/config/site.ts`.
 - [Brand](BRAND.md) and [Icon workflow](BRAND-WORKFLOW.md) cover context-driven identity and acceptance; brand.json centralizes paths. Functional icons use Lucide independently of branding.
 - Grid/Flex for layout, RevealGroup/CSS for finite entrances. Add resizing/drag/state/animation libraries only for real business needs.
 

@@ -7,7 +7,7 @@ Aster 使用 React、TanStack Router / Query、Tailwind CSS、shadcn/ui base-nov
 ## 组件与品牌
 
 - `src/components/ui/` 保存可维护的基础组件源码；通用页面组件位于 `src/components/common.tsx`。
-- 颜色、圆角、字体、控件尺寸和深浅主题来自 Flatpack 样式层 `src/styles/flatpack.css`（用 `pnpm flatpack:sync` 从 Flatpack 仓库同步，不在这里手改）；`src/styles.css` 只把 Tailwind 颜色名映射到 Flatpack token，并保存卡片悬停等 Aster 自己的样式；入场动效（`data-reveal`、`RevealGroup`）及其按主题的节奏同样来自 Flatpack；品牌名称与描述位于 `src/config/site.ts`。
+- `pnpm flatpack:sync` 同步共享组件与 `src/styles/flatpack.css` 的基础样式。Aster 在 `src/styles.css` 保留 Catalog 外观、两套主题的入场节奏、Tailwind 颜色映射与卡片悬停效果；品牌名称与描述位于 `src/config/site.ts`。
 - Logo、favicon 与使用说明见 [品牌文档](BRAND.md)，新产品按 [图标设计流程](BRAND-WORKFLOW.md) 自主设计、接入并验收；资产路径集中在 `src/config/brand.json`。业务图标统一使用 Lucide，品牌图形独立管理。
 - 常规布局使用 CSS Grid / Flex；基础入场动效复用 RevealGroup 与 CSS，可拖动面板、拖拽和复杂状态/动画库按实际业务需要添加。
 

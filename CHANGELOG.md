@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Sync Flatpack v0.2.1, including keyboard-scrollable tables and accessible progress labels. Map existing Sage configurations to Flatpack’s Verdant theme and retain the Catalog appearance.
+
 ## 0.2.0-beta.2 — 2026-11-30
 
 - Use Creem sandbox for optional new in-app subscriptions. Keep new checkout off by default and preserve existing Stripe test records, portals and signed callbacks.

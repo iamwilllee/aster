@@ -2,7 +2,7 @@
 
 [中文](../THEMES.md)
 
-Aster wraps Base UI and styles it with the Flatpack data-slot layer (src/styles/flatpack.css) across two product themes. Sage and Catalog are Flatpack themes switched by data-fp-theme; they are defined in the Flatpack repository and copied into products with `pnpm flatpack:sync`. Both support English/Chinese, light/dark and mobile without another framework or cloud service.
+Aster wraps Base UI and styles it with the Flatpack data-slot layer (src/styles/flatpack.css) across two product themes. The existing `sage` setting selects Flatpack’s `verdant` theme. Aster keeps the Catalog appearance and both themes’ entrance timings in `src/styles.css`. Run `pnpm flatpack:sync` to update the shared components and base styles. Both support English/Chinese, light/dark and mobile without another framework or cloud service.
 
 | Theme          | Direction                                                                                                        | Typical use                                      |
 | -------------- | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |

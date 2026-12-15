@@ -12,7 +12,9 @@ const sizeAttr = (size: Size) => (size === 'default' ? 'md' : size)
  * </SelectRoot>
  */
 export const SelectRoot = BaseSelect.Root
-export const SelectValue = BaseSelect.Value
+export function SelectValue(props: Parameters<typeof BaseSelect.Value>[0]) {
+  return <BaseSelect.Value data-slot="select-value" {...props} />
+}
 
 export function SelectTrigger({ className, size = 'md', children, ...props }: Omit<BaseSelect.Trigger.Props, 'className'> & { className?: string; size?: Size }) {
   return (
@@ -92,8 +94,8 @@ export function Select({
       onValueChange={(nextValue) => onValueChange?.(nextValue as string)}
     >
       <div data-slot="select" className={className}>
-        <BaseSelect.Trigger data-slot="select-trigger" data-size={sizeAttr(size)} id={id} {...aria}>
-          <BaseSelect.Value
+        <SelectTrigger size={size} id={id} {...aria}>
+          <SelectValue
             render={(props, state) => (
               <span
                 {...props}
@@ -102,11 +104,8 @@ export function Select({
             )}
           >
             {(current) => options.find((o) => o.value === current)?.label ?? placeholder}
-          </BaseSelect.Value>
-          <BaseSelect.Icon data-slot="select-icon">
-            <ChevronDown size={16} />
-          </BaseSelect.Icon>
-        </BaseSelect.Trigger>
+          </SelectValue>
+        </SelectTrigger>
         <BaseSelect.Portal>
           <BaseSelect.Positioner data-slot="select-positioner" sideOffset={6} alignItemWithTrigger={false}>
             <BaseSelect.Popup data-slot="select-content">

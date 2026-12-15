@@ -2,7 +2,7 @@
 
 [English](en/THEMES.md)
 
-Aster 的组件封装 Base UI，并使用 Flatpack 的 `data-slot` 样式层（`src/styles/flatpack.css`），提供两套产品视觉主题。Sage / Catalog 是 Flatpack 的主题，由 `data-fp-theme` 切换；主题定义在 Flatpack 仓库，用 `pnpm flatpack:sync` 同步到产品。两者都支持英文/中文、浅色/深色和手机布局，不增加组件框架或云服务。
+Aster 的组件封装 Base UI，并使用 Flatpack 的 `data-slot` 样式层（`src/styles/flatpack.css`），提供两套产品视觉主题。原有 `sage` 配置使用 Flatpack 的 `verdant` 青绿色主题。Aster 在 `src/styles.css` 保留 Catalog 外观和两套产品主题的入场节奏；`pnpm flatpack:sync` 更新共享组件和基础样式。两者都支持英文/中文、浅色/深色和手机布局，不增加组件框架或云服务。
 
 | 主题           | 视觉方向                                                         | 常见用途                           |
 | -------------- | ---------------------------------------------------------------- | ---------------------------------- |

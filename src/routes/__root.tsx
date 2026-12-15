@@ -115,7 +115,7 @@ function Document({
   return (
     <html
       data-visual-theme={theme}
-      data-fp-theme={theme}
+      data-fp-theme={theme === 'sage' ? 'verdant' : theme}
       lang={locale === 'zh' ? 'zh-CN' : 'en'}
       suppressHydrationWarning
     >
