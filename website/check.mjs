@@ -11,7 +11,7 @@ import {
   modelChatPaths,
   modelChatReleaseZip,
 } from './model-chat.mjs'
-import { libraryPaths, libraryCover, libraryDemo } from './creator-library.mjs'
+import { libraryPaths, libraryCover, libraryDemo, libraryCheckoutUrl } from './creator-library.mjs'
 import { documentationPath } from './docs.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -157,6 +157,11 @@ for (const path of Object.values(modelChatPaths)) {
 }
 for (const [lang, path] of Object.entries(libraryPaths)) {
   const page = readFileSync(resolve(output, fileForPath(path)), 'utf8')
+  assert.match(libraryCheckoutUrl, /^https:\/\/www\.creem\.io\/product\/prod_[a-zA-Z0-9]+$/)
+  assert.notEqual(libraryCheckoutUrl, modelChatCheckoutUrl)
+  assert.ok(page.includes(`href="${libraryCheckoutUrl}"`))
+  assert.ok(page.includes('US$4.90'))
+  assert.ok(page.includes('creator-library-0.1.0.zip'))
   const preview = lang === 'zh' ? libraryDemo + '/zh' : libraryDemo
   assert.ok(page.includes(`<iframe src="${preview}"`))
   assert.ok(page.includes('href="#try-demo"'))

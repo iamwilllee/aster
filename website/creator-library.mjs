@@ -4,6 +4,7 @@ export const libraryPaths = {
 }
 export const libraryCover = (lang) => '/assets/creator-library-' + lang + '.png'
 export const libraryDemo = 'https://library.iamwilllee.com'
+export const libraryCheckoutUrl = 'https://www.creem.io/product/prod_7KGBkzFNRlKbhmthASx2J1'
 export function libraryPage(c, lang, origin, theme) {
   const zh = lang === 'zh',
     other = zh ? 'en' : 'zh',
@@ -39,7 +40,10 @@ export function libraryPage(c, lang, origin, theme) {
       ]
   return `<!doctype html><html lang="${c.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>${c.libraryTitle} · Aster</title><meta name="description" content="${c.libraryIntro}"><link rel="canonical" href="${origin}${libraryPaths[lang]}"><link rel="alternate" hreflang="en" href="${origin}${libraryPaths.en}"><link rel="alternate" hreflang="zh-CN" href="${origin}${libraryPaths.zh}"><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/styles.css"><script src="/app.js" defer></script></head><body><a class="skip" href="#main">${zh ? '跳转到内容' : 'Skip to content'}</a>
 <header class="shell header"><a class="brand" href="${home}"><img src="/assets/aster-icon.svg" width="32" height="32" alt="">Aster<span class="dot">.</span></a><div class="header-actions"><a href="${home}#templates">${c.templateNav}</a><a class="language" href="${libraryPaths[other]}">${c.otherLabel}</a><button class="theme icon-button" aria-label="${c.theme}" aria-pressed="false">${theme}</button></div></header>
-<main id="main" class="shell section"><div class="section-head"><h1>${c.libraryTitle}</h1><p>${c.libraryIntro}</p><div class="template-actions"><a class="button" href="#try-demo">${zh ? '在线试用' : 'Try live preview'}</a><a class="button outline" href="${home}#templates">${zh ? '返回产品模板' : 'Back to product templates'}</a></div></div><img class="library-preview" src="${libraryCover(lang)}" width="1280" height="840" alt="${zh ? '资源库首页列出了免费的发布简报和会员专享的访谈指南。' : 'The library homepage lists a free launch brief and a member interview guide.'}">
+<main id="main" class="shell section"><div class="section-head"><h1>${c.libraryTitle}</h1><p>${c.libraryIntro}</p><div class="template-actions">
+<a class="button primary" href="${libraryCheckoutUrl}">${zh ? '购买源码' : 'Buy source'} · US$4.90 ↗</a>
+<a class="button outline" href="#try-demo">${zh ? '在线试用' : 'Try live preview'}</a></div>
+<p>${zh ? '一次性购买，税费以 Creem 结账页为准。付款后可在买家门户下载完整项目 creator-library-0.1.0.zip。需自行配置托管与登录，站内订阅仅支持沙盒。' : 'One-time purchase. Tax may apply at Creem checkout. Download creator-library-0.1.0.zip from the customer portal. Bring your own hosting and sign-in credentials. In-app subscriptions are sandbox only.'}</p></div><img class="library-preview" src="${libraryCover(lang)}" width="1280" height="840" alt="${zh ? '资源库首页列出了免费的发布简报和会员专享的访谈指南。' : 'The library homepage lists a free launch brief and a member interview guide.'}">
 <section class="library-demo" id="try-demo" aria-labelledby="try-demo-title">
   <div class="library-demo-head">
     <h2 id="try-demo-title">${zh ? '在线预览' : 'Live preview'}</h2>
