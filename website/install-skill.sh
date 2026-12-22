@@ -2,8 +2,8 @@
 # Install the Aster release used by the website and register its Skill.
 set -eu
 install_aster() {
-  ref=aa6318e3b747d2f91519eb5e33588329604be8e8
-  digest=786da563e9e1de9f187a9cdbda0bbc13bbc6fb5091c0f1b89fc3ebbc9956789d
+  ref=6e16986fa8e9a115cabbbcc884888d874ce44f4f
+  digest=0f5557d3a43e194a00f016fd681812eb5349764da9161aa49a2161f6a9cf847e
   root=${XDG_DATA_HOME:-"$HOME/.local/share"}/aster
   skills=${ASTER_SKILLS_DIR:-"$HOME/.agents/skills"}
   dest=$root/$ref

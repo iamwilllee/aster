@@ -1,4 +1,4 @@
-export const release = 'v0.2.0-beta.3'
+export const release = 'v0.2.0-beta.4'
 export const repository = 'https://github.com/iamwilllee/aster'
 export const install = 'curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh'
 
