@@ -10,8 +10,8 @@
         "zh": "Agent 使用指南"
       },
       "translation": {
-        "sourceSha256": "8a720d39dfca6e05d10849c953e9d9af734cb9c35707279bb141cb60744a9407",
-        "englishSha256": "cacad7bee2e8a8ec1948328e311d548808717bc3759c60534f4c9827006d7484"
+        "sourceSha256": "215aea60f4fbe1bddd7caf27f7e363f1eb98d5d6c279082b588244d90e03b88f",
+        "englishSha256": "c173f8537213fcd604c0e80ecb49b04b2d4ffce9912f270d4ca09f6c852e0f40"
       }
     },
     {
@@ -257,8 +257,8 @@
         "zh": "部署指南"
       },
       "translation": {
-        "sourceSha256": "0767e5dd7556f2bee9ffa57ccb7a16d2acded669fb5873e02353d442f12d1fa9",
-        "englishSha256": "88c1025725b2d89436d9885444e3b236bb55ff246748f0392eb733a2a9479c47"
+        "sourceSha256": "90a81e73afd0f829306e4c119a06a95568a8bf15ae57bd8d7f96c3f75120faba",
+        "englishSha256": "ff863282620b7d28aaca4384eca0ed36ff5dd66d2acc0eb12781ce10017f83f4"
       }
     },
     {
@@ -337,6 +337,19 @@
       "translation": {
         "sourceSha256": "5847fe759b627c475dc2223acbf8cd942dfc882b61863b7d7a71816dd0d843a9",
         "englishSha256": "2c1049dae73c9af5e39a55968ac311e95ca8a563ac97d998eee263bb25466c1d"
+      }
+    },
+    {
+      "slug": "release-0-2-beta-3",
+      "file": "releases/0.2.0-beta.3.md",
+      "title": {
+        "en": "v0.2.0-beta.3",
+        "zh": "v0.2.0-beta.3 版本说明"
+      },
+      "group": "maintenance",
+      "translation": {
+        "sourceSha256": "7c7f05abfbbdef261c70bb8a198b88420f1c736d029a7dad7172ff5901c134b8",
+        "englishSha256": "3b4e5c8319c5f5e041faf773cc25853fbe547f0387bfa988c076d03e8043a0a0"
       }
     }
   ]

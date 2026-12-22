@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## 0.2.0-beta.3
+
+- Document separate delivery of Model Chat and Creator Library in the public Skill.
+
 - Sync Flatpack v0.2.1, including keyboard-scrollable tables and accessible progress labels. Map existing Sage configurations to Flatpack’s Verdant theme and retain the Catalog appearance.
 
 ## 0.2.0-beta.2 — 2026-11-30

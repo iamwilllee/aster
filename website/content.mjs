@@ -1,4 +1,4 @@
-export const release = 'v0.2.0-beta.2'
+export const release = 'v0.2.0-beta.3'
 export const repository = 'https://github.com/iamwilllee/aster'
 export const install = `git clone --branch ${release} --depth 1 ${repository}.git aster
 cd aster

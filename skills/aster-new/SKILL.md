@@ -7,6 +7,10 @@ description: Build products with Aster in the current project, including sandbox
 
 Turn the user's goal into a locally runnable, accepted product. Locate templates/scripts relative to this Skill's real Aster source directory; a symlink installation still depends on that directory. Do not download a commercial template or assume an npm CLI has been published. Communicate in the user's language; English instructions do not require English conversation or business copy. English technical guides are under `docs/en/`; legacy Chinese paths remain supported.
 
+## Purchased templates
+
+Model Chat and Creator Library are distributed separately. When a buyer opens an extracted project, inspect it in place and follow its README and PROJECT.md. Do not initialize over it. The public initializer does not include paid template source.
+
 ## Inspect the current project first
 
 - Default to the current working directory. Users often already created/opened a project root; do not routinely ask for a path, require a new chat/folder or add another nested application directory.

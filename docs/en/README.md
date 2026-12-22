@@ -4,7 +4,7 @@
 
 The Skill and its execution reference are maintained in English. Conversation and human project handoff follow the user's language. Chinese technical guides keep their legacy paths under docs/; English equivalents live in docs/en/. Both site locales use the same topic catalog and link to the matching language.
 
-These are current-source guides. The published v0.2.0-beta.1 remains the reproducible starting point; newer guidance may precede a new source release. Check the [release scope](releases/0.2.0-beta.1.md) before adoption.
+For the reproducible public preview, see the [v0.2.0-beta.3 release scope](releases/0.2.0-beta.3.md).
 
 - Start: [Agent guide](AGENT-GUIDE.md), [Capabilities](MODULES.md), [Development](DEVELOPMENT.md), [Brief](templates/PROJECT-BRIEF.md).
 - Design: [Frontend](FRONTEND.md), [Page blueprints](PAGE-BLUEPRINTS.md), [Themes](THEMES.md), [Brand](BRAND.md), [Icon workflow](BRAND-WORKFLOW.md).
