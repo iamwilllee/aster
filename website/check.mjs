@@ -4,6 +4,14 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { release, repository } from './content.mjs'
 import { parse } from 'jsonc-parser'
+import {
+  modelChatCheckoutUrl,
+  modelChatDemoAssets,
+  modelChatEmbedOrigin,
+  modelChatPaths,
+  modelChatReleaseZip,
+} from './model-chat.mjs'
+import { libraryPaths, libraryCover, libraryDemo } from './creator-library.mjs'
 import { documentationPath } from './docs.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
@@ -33,6 +41,7 @@ for (const key of [
 const expected = [
   '404.html',
   '_headers',
+  'install-skill.sh',
   'app.js',
   'assets/aster-icon.svg',
   'assets/aster-symbol.svg',
@@ -43,6 +52,13 @@ const expected = [
   'robots.txt',
   'sitemap.xml',
   'styles.css',
+  'model-chat.css',
+  ...Object.values(modelChatDemoAssets).map((path) => path.slice(1)),
+  ...Object.values(modelChatPaths).map((path) => path.slice(1) + '/index.html'),
+  ...Object.entries(libraryPaths).flatMap(([lang, path]) => [
+    libraryCover(lang).slice(1),
+    path.slice(1) + '/index.html',
+  ]),
   'zh/index.html',
 ]
 const catalog = JSON.parse(readFileSync(resolve(here, '../docs/catalog.json'), 'utf8'))
@@ -91,6 +107,12 @@ for (const [file, lang, path] of [
     } else if (href === '/' || href === '/zh') continue
     else assert.ok(expected.includes(fileForPath(href)), `Missing public resource ${href}`)
   }
+  const templatePath = modelChatPaths[html.includes('<html lang="zh-CN">') ? 'zh' : 'en']
+  const header = html.slice(html.indexOf('<header'), html.indexOf('</header>'))
+  assert.ok(header.includes('href="#templates"'))
+  const section = html.split('id="templates"')[1].split('</section>')[0]
+  for (const href of [templatePath, libraryPaths[lang === 'en' ? 'en' : 'zh']])
+    assert.ok(section.includes(`class="template-card" href="${href}"`))
   assert.ok(html.includes(`${repository}/releases/tag/${release}`))
   assert.doesNotMatch(html, /href="\/(login|signup|app|pricing)\b/)
 }
@@ -114,7 +136,35 @@ for (const file of expected.filter((f) => f.includes('/index.html'))) {
     }
   }
 }
-assert.ok(readFileSync(resolve(output, '_headers'), 'utf8').includes("frame-ancestors 'none'"))
+for (const path of Object.values(modelChatPaths)) {
+  const product = readFileSync(resolve(output, fileForPath(path)), 'utf8')
+  assert.match(product, /US\$4\.90/)
+  assert.doesNotMatch(product, /Dodo Payments|dodopayments\.com/i)
+  assert.match(product, /<dt>Creem<\/dt>/)
+  assert.match(product, /<video controls playsinline/)
+  assert.ok(product.includes(`src="${modelChatDemoAssets.video}"`))
+  assert.ok(product.includes(`poster="${modelChatDemoAssets.poster}"`))
+  const frame = path.startsWith('/zh/') ? '/zh/demo' : '/demo'
+  assert.ok(product.includes(`<iframe src="${modelChatEmbedOrigin}${frame}"`))
+  assert.ok(product.includes(`<code>${modelChatReleaseZip}</code>`))
+  assert.ok(product.includes(`href="${modelChatCheckoutUrl}"`))
+  assert.doesNotMatch(product, /href="https?:\/\/[^"]*creem\.io\/test\//)
+  for (const id of ['terms', 'privacy', 'refunds', 'contact']) {
+    assert.ok(product.includes(`id="${id}"`))
+    assert.ok(product.includes(`href="#${id}"`))
+  }
+  assert.match(product, /href="mailto:[^"]+"/)
+}
+for (const [lang, path] of Object.entries(libraryPaths)) {
+  const page = readFileSync(resolve(output, fileForPath(path)), 'utf8')
+  const preview = lang === 'zh' ? libraryDemo + '/zh' : libraryDemo
+  assert.ok(page.includes(`<iframe src="${preview}"`))
+  assert.ok(page.includes('href="#try-demo"'))
+}
+const headers = readFileSync(resolve(output, '_headers'), 'utf8')
+assert.ok(headers.includes("frame-ancestors 'none'"))
+assert.ok(headers.includes("media-src 'self'"))
+assert.ok(headers.includes(`frame-src ${modelChatEmbedOrigin} ${libraryDemo};`))
 console.log(
   `Static site checks passed: ${expected.length} explicit files, two locales, valid links and no cloud bindings.`,
 )

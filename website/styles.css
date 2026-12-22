@@ -241,6 +241,107 @@ svg {
 .button:hover {
   box-shadow: 0 3px 12px #16281a12;
 }
+.template-grid {
+  margin-top: clamp(24px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.template-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.template-card:hover,
+.template-card:focus-visible {
+  border-color: var(--primary);
+}
+.template-card img {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  object-position: top;
+  border-bottom: 1px solid var(--line);
+}
+.template-card > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px;
+}
+.template-card p {
+  color: var(--muted);
+  margin: 8px 0 20px;
+}
+.template-card h3 {
+  font-size: 1.5rem;
+  margin: 0;
+}
+.template-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  color: var(--primary);
+  font-weight: 600;
+}
+.template-cta svg {
+  width: 16px;
+  height: 16px;
+}
+.library-preview {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  display: block;
+  margin-top: 32px;
+}
+.library-demo {
+  margin-top: clamp(48px, 8vw, 96px);
+}
+.library-demo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: clamp(24px, 2.5vw, 32px);
+}
+.library-demo-head a {
+  color: var(--primary);
+}
+.library-demo-head a:hover {
+  background: var(--soft);
+}
+@media (max-width: 440px) {
+  .library-demo-extra {
+    display: none;
+  }
+}
+.library-demo iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.template-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .template-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .chips {
   display: flex;
   gap: 16px;
@@ -484,6 +585,18 @@ svg {
     monospace;
   letter-spacing: 0.04em;
 }
+.install-notes {
+  padding: 0 clamp(20px, 2vw, 24px) 24px;
+  color: #c3d2c1;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.install-notes p {
+  margin: 0;
+}
+.install-notes p + p {
+  margin-top: 6px;
+}
 .code-panel .code-top {
   border-bottom: 1px solid #ffffff18;
   color: #b1c2ae;
@@ -708,6 +821,7 @@ details > p {
     order: 3;
     width: 100%;
     justify-content: space-between;
+    flex-wrap: wrap;
     gap: 8px;
     border-top: 1px solid var(--line);
     padding-top: 12px;

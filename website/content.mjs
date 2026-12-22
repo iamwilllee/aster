@@ -1,10 +1,6 @@
 export const release = 'v0.2.0-beta.3'
 export const repository = 'https://github.com/iamwilllee/aster'
-export const install = `git clone --branch ${release} --depth 1 ${repository}.git aster
-cd aster
-pnpm install --frozen-lockfile
-pnpm setup
-pnpm skill:install`
+export const install = 'curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh'
 
 export const content = {
   en: {
@@ -15,6 +11,13 @@ export const content = {
     description:
       'An open-source product foundation for AI agents. TanStack Start, React, TypeScript and Cloudflare. Start with the capabilities your product needs.',
     nav: ['Foundation', 'Capabilities', 'Get started', 'Documentation'],
+    templateNav: 'Templates',
+    templatesHeading: 'Product templates',
+    libraryTitle: 'Creator Library',
+    libraryIntro:
+      'Publish samples and give members full access to your writing and downloadable resources.',
+    templateIntro: 'A self-hosted AI chat workspace with model switching and private history.',
+    templateCta: 'View template',
     theme: 'Switch color theme',
     eyebrow: 'OPEN SOURCE · BUILT FOR AGENTS',
     heading: 'A reliable start.<br><span>Your product, next.</span>',
@@ -92,9 +95,12 @@ export const content = {
       'Current release: a public preview with optional Creem sandbox checkout. Stripe remains for existing test billing. AI and usage billing are not built in.',
     startTitle: 'Your next project<br>starts with context.',
     startIntro:
-      'Prepare the source once. Then open your product directory and tell the agent what you want to build.',
+      'Install the Skill once, then open your product directory and tell your agent what to build.',
     prerequisite: 'Node.js 24 · pnpm 12.11.2 · an agent that supports Skills',
-    setupLabel: '01 / PREPARE THE SOURCE',
+    setupLabel: '01 / INSTALL THE SKILL',
+    terminalNote: 'On macOS or Linux, run this command in Terminal. Git is optional.',
+    windowsNote:
+      'On Windows, open a WSL Linux terminal and use Node.js, pnpm and your agent there. Native PowerShell and CMD installation is currently unsupported.',
     promptLabel: '02 / IN YOUR PRODUCT PROJECT',
     prompt:
       '$aster-new Build a public website for my product. Use the context in this project, preserve existing files, and complete a local preview and acceptance. Do not deploy yet.',
@@ -147,6 +153,12 @@ export const content = {
     description:
       '面向 AI Agent 的开源产品底座，基于 TanStack Start、React、TypeScript 与 Cloudflare。按需选择能力，从本地开发走向自己的产品。',
     nav: ['产品底座', '能力选择', '开始使用', '使用文档'],
+    templateNav: '模板',
+    templatesHeading: '产品模板',
+    libraryTitle: '创作者资源库',
+    libraryIntro: '搭建自己的资源库，发布公开样例，向会员交付正文和下载。',
+    templateIntro: '自己部署的 AI 聊天站，支持切换模型和保存私人会话。',
+    templateCta: '查看模板',
     theme: '切换明暗主题',
     eyebrow: 'OPEN SOURCE · BUILT FOR AGENTS',
     heading: '给 Agent 一个<br><span>可靠的起点。</span>',
@@ -217,9 +229,12 @@ export const content = {
     scope:
       '当前为公开预览版，支付默认关闭，可选 Creem 沙箱。Stripe 保留存量测试账务处理。AI 与用量计费尚未内置。',
     startTitle: '下一个产品，<br>从上下文开始。',
-    startIntro: '先准备一次底座源码。然后打开你的产品目录，直接告诉 Agent 你想做什么。',
+    startIntro: '安装一次 Skill，然后在产品目录里告诉 Agent 你想做什么。',
     prerequisite: 'Node.js 24 · pnpm 12.11.2 · 支持 Skill 的 Agent',
-    setupLabel: '01 / 准备底座源码',
+    setupLabel: '01 / 安装 Skill',
+    terminalNote: 'macOS 或 Linux：在终端运行上面的命令，无需安装 Git。',
+    windowsNote:
+      'Windows：请打开 WSL 的 Linux 终端，并在 WSL 内使用 Node.js、pnpm 和 Agent。当前安装脚本不支持直接在 PowerShell 或 CMD 中运行。',
     promptLabel: '02 / 在产品项目中使用',
     prompt:
       '$aster-new 为我的产品做一个展示站。结合当前项目的上下文，保留已有文件，完成本地预览和验收，暂不部署。',
