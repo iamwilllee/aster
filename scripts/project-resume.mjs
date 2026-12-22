@@ -1,11 +1,11 @@
 import { spawnSync } from 'node:child_process'
-import { assertLocalProject, dependenciesPresent, localBootstrapEnv } from './project-local.mjs'
+import { assertLocalEnvironment, dependenciesPresent, localBootstrapEnv } from './project-local.mjs'
 
 // This entrypoint intentionally has no package imports: it must work after install failed.
 const root = process.cwd()
 try {
   if (process.argv.length > 2) throw new Error('在现有产品目录执行 project:resume，无需额外参数')
-  assertLocalProject(root)
+  assertLocalEnvironment(root)
   let installed = false
   if (!dependenciesPresent(root)) {
     const result = spawnSync('pnpm', ['install', '--frozen-lockfile'], {

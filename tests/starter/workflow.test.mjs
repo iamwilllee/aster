@@ -43,7 +43,7 @@ function product(t) {
   }).target
 }
 function fakeDependencies(root) {
-  for (const name of ['vite', 'wrangler', 'prettier', 'zod']) {
+  for (const name of ['vite', 'wrangler', 'prettier', 'zod', 'jsonc-parser']) {
     mkdirSync(join(root, 'node_modules', name), { recursive: true })
     writeFileSync(join(root, 'node_modules', name, 'package.json'), '{}')
   }
@@ -381,4 +381,19 @@ test('doctor entrypoint runs before dependency installation and never installs a
   assert.equal(report.checks.find((item) => item.id === 'dependencies').status, 'error')
   assert.equal(existsSync(join(root, 'node_modules')), false)
   assert.equal(existsSync(join(root, '.wrangler')), false)
+})
+
+test('resume CLI reaches frozen install before requiring jsonc-parser on a fresh product', (t) => {
+  const root = product(t)
+  const bin = join(root, 'bin')
+  mkdirSync(bin)
+  writeFileSync(join(bin, 'pnpm'), '#!/bin/sh\necho "$@" > attempted\nexit 1\n', { mode: 0o755 })
+  const result = spawnSync(process.execPath, ['scripts/project-resume.mjs'], {
+    cwd: root,
+    env: { ...process.env, PATH: bin },
+    encoding: 'utf8',
+  })
+  assert.equal(result.status, 2)
+  assert.match(result.stderr, /依赖安装失败/)
+  assert.equal(readFileSync(join(root, 'attempted'), 'utf8').trim(), 'install --frozen-lockfile')
 })

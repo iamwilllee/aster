@@ -4,7 +4,7 @@
 
 Skill 与执行参考统一用英文维护；对话、产品需求和人工交接仍跟随用户语言。原 docs/ 中文路径保持兼容，英文对应文件位于 docs/en/。两个语言站点使用同一份主题目录，跳转到相应语言文档。
 
-复现当前公开预览版，请查看 [v0.2.0-beta.3 版本范围](releases/0.2.0-beta.3.md)。
+复现当前公开预览版，请查看 [v0.2.0-beta.4 版本范围](releases/0.2.0-beta.4.md)。
 
 - 开始：[Agent 指南](AGENT-GUIDE.md)、[能力选择](MODULES.md)、[开发手册](DEVELOPMENT.md)、[需求模板](templates/PROJECT-BRIEF.md)。
 - 设计：[前端](FRONTEND.md)、[页面蓝图](PAGE-BLUEPRINTS.md)、[主题](THEMES.md)、[品牌](BRAND.md)、[图标流程](BRAND-WORKFLOW.md)。

@@ -2,7 +2,7 @@
 
 [English](en/AGENT-GUIDE.md)
 
-适用版本：v0.2.0-beta.3 公开预览版；默认无支付。推荐入口是 `$aster-new` Skill 或 `pnpm aster:new`，手动复制和长提示词保留为备用方式。直接在已打开的项目里提供产品需求即可；默认使用当前目录，也接受你指定的新路径。
+适用版本：v0.2.0-beta.4 公开预览版；默认无支付。推荐入口是 `$aster-new` Skill 或 `pnpm aster:new`，手动复制和长提示词保留为备用方式。直接在已打开的项目里提供产品需求即可；默认使用当前目录，也接受你指定的新路径。
 
 Skill 与执行参考用英文维护；交流、需求和人工交接仍跟随用户语言。英文指南位于 `docs/en/`，原中文路径保持兼容。
 
@@ -25,6 +25,13 @@ pnpm skill:install
 ```
 
 安装器把 `skills/aster-new` 链接到 `~/.agents/skills/aster-new`；已有同名 Skill 指向别处时会退出，不覆盖。该用户目录与软链接发现方式参见 [OpenAI 官方 Skill 文档](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)。保留底座源目录；若移动了它，需要检查旧链接并重新安装。
+
+请使用官网最新脚本，旧版脚本可能忽略参数并执行安装。官网脚本安装的 Skill 可用以下命令查看本地版本和官网目标提交，再按需更新。更新只切换官网管理的链接，保留旧版本、本地源码链接和已有产品。更新后重新打开 Agent 会话。已有产品的代码升级请另见[升级指南](UPGRADING.md)。
+
+```sh
+curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh -s -- --status
+curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh -s -- --update
+```
 
 在新 Agent 会话中调用：
 

@@ -2,7 +2,7 @@
 
 [中文](../AGENT-GUIDE.md)
 
-For v0.2.0-beta.3 public preview, start with $aster-new or pnpm aster:new. Manual copying/long prompts remain fallback options. Describe the product in the already opened project; current directory is the default, with explicit new paths supported.
+For v0.2.0-beta.4 public preview, start with $aster-new or pnpm aster:new. Manual copying/long prompts remain fallback options. Describe the product in the already opened project; current directory is the default, with explicit new paths supported.
 
 Choose [Modules](MODULES.md) first: showcase for public pages, web-app for private data/accounts, AI only as separately implemented requirements. [Payments](PAYMENTS.md) evaluates actual operator region/entity/settlement. New checkout uses Creem sandbox and retains existing Stripe test billing duties. Other adapters are pending, not approved merchants.
 
@@ -18,6 +18,13 @@ pnpm skill:install
 ```
 
 The installer links skills/aster-new to ~/.agents/skills/aster-new without overwriting an existing other source. Keep the source directory; moving it requires checking/reinstalling its link. See [Official Skill discovery](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills).
+
+Use the current installer from the website. Older website scripts may ignore arguments and install instead. For a website installation, compare the installed revision with the website target before opting into an update. The updater switches only website-managed links, preserving older releases, checkout links and existing products. Open a new Agent session after updating. See [Upgrading](UPGRADING.md) to update product code separately.
+
+```sh
+curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh -s -- --status
+curl -fsSL https://aster.iamwilllee.com/install-skill.sh | sh -s -- --update
+```
 
 In a new Agent session within the product directory:
 

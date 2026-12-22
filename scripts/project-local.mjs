@@ -46,7 +46,7 @@ export function localBootstrapEnv() {
   return { ...env, WRANGLER_SEND_METRICS: 'false', CLOUDFLARE_LOAD_DEV_VARS_FROM_DOT_ENV: 'false' }
 }
 export function dependenciesPresent(root) {
-  return ['vite', 'wrangler', 'prettier', 'zod'].every((name) =>
+  return ['vite', 'wrangler', 'prettier', 'zod', 'jsonc-parser'].every((name) =>
     existsSync(join(root, 'node_modules', name, 'package.json')),
   )
 }
@@ -59,7 +59,7 @@ export function dependencyFingerprint(root) {
     )
     .digest('hex')
 }
-export function assertLocalProject(root) {
+export function assertLocalEnvironment(root) {
   if (!existsSync(join(root, 'PROJECT.md')) || !existsSync(join(root, 'starter.project.json')))
     throw new Error('缺少产品标记；不能把底座源目录当成产品恢复')
   const state = JSON.parse(readFileSync(join(root, 'starter.project.json'), 'utf8'))
@@ -67,16 +67,6 @@ export function assertLocalProject(root) {
   if (!existsSync(join(root, '.dev.vars')))
     throw new Error('缺少 .dev.vars；先恢复本产品本地配置，不自动重置密钥')
   const { features } = readFeatures(root)
-  // Doctor can read vars before dependencies exist; only bootstrap needs the JSONC parser.
-  const { parse: parseJsonc } = createRequire(import.meta.url)('jsonc-parser')
-  const errors = []
-  const config = parseJsonc(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'), errors, {
-    allowTrailingComma: true,
-  })
-  if (errors.length || !config || typeof config !== 'object')
-    throw new Error('Invalid local Worker configuration')
-  if (config.r2_buckets?.some((item) => item.remote === true))
-    throw new Error('Local bootstrap refuses remote R2 bindings')
   const vars = parseLocalVars(readFileSync(join(root, '.dev.vars'), 'utf8'))
   let origin
   try {
@@ -100,4 +90,18 @@ export function assertLocalProject(root) {
       vars.BETTER_AUTH_SECRET.startsWith('replace-'))
   )
     throw new Error('本地认证密钥缺失或无效；先恢复本产品配置，不自动重置')
+}
+
+export function assertLocalProject(root) {
+  assertLocalEnvironment(root)
+  // Only parse Worker bindings after the locked dependencies are available.
+  const { parse: parseJsonc } = createRequire(import.meta.url)('jsonc-parser')
+  const errors = []
+  const config = parseJsonc(readFileSync(join(root, 'wrangler.jsonc'), 'utf8'), errors, {
+    allowTrailingComma: true,
+  })
+  if (errors.length || !config || typeof config !== 'object')
+    throw new Error('Invalid local Worker configuration')
+  if (config.r2_buckets?.some((item) => item.remote === true))
+    throw new Error('Local bootstrap refuses remote R2 bindings')
 }

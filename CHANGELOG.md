@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## 0.2.0-beta.4
+
+- Restore interrupted dependency installs before loading the Worker JSONC parser. Keep local environment checks before installation and binding checks before setup.
+
+- Add read-only `--status` and explicit `--update` to the website Skill installer. Preserve unrelated links and previous versions. Check the bilingual website and installer in CI.
+
 ## 0.2.0-beta.3
 
 - Document separate delivery of Model Chat and Creator Library in the public Skill.

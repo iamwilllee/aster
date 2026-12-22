@@ -20,6 +20,13 @@ jobs:
       - uses: ./.github/actions/setup
       - run: pnpm format:check
       - run: pnpm check
+      # Generated products inherit this workflow without the public website.
+      - name: Verify the bilingual website and Skill installer
+        if: hashFiles('website/package.json') != ''
+        run: |
+          pnpm --dir website install --frozen-lockfile
+          pnpm --dir website build
+          pnpm --dir website check
   # Local browser and API acceptance against the development server.
   e2e:
     runs-on: ubuntu-latest

@@ -4,7 +4,7 @@
 
 First read [Modules](MODULES.md). Apply auth/DB/mail/payment requirements only to selected capabilities. Showcase needs no D1/auth secrets/provider registration evidence; Google-only needs no transactional mail. Legacy products retain existing policy until actual runtime capability adoption, not plan-only bypasses.
 
-v0.2.0-beta.3 supports non-payment showcases/ordinary apps first. Nonselected billing needs no payment configuration/evidence. Check operator cloud permissions and complete the actual target acceptance; never send secrets to chat or commit them.
+v0.2.0-beta.4 supports non-payment showcases/ordinary apps first. Nonselected billing needs no payment configuration/evidence. Check operator cloud permissions and complete the actual target acceptance; never send secrets to chat or commit them.
 
 ## 0. Start free-first
 
